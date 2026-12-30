@@ -7,6 +7,13 @@ REVIEWS = [
     {"text": "It's okay, nothing special.", "ref": "neutral", "llm": "positive"},
 ]
 
+NOTES = {
+    "Works fine but the battery died in a week.":
+        "Wrong. It has a good and a bad point, so mixed fits. Negative is arguable, positive is not.",
+    "It's okay, nothing special.":
+        "Borderline. 'Okay' is slightly positive, 'nothing special' slightly negative, so neutral fits best.",
+}
+
 LABELS = {
     "purchased": ("Customer", "Product"),
     "belongsTo": ("Product", "Category"),
@@ -62,6 +69,12 @@ if __name__ == "__main__":
 
     print()
     print("Accuracy:", get_accuracy(REVIEWS) * 100, "%")
+
+    print()
+    print("Ambiguous cases:")
+    for text, note in NOTES.items():
+        print(text)
+        print("  ", note)
 
     graph = build_graph(clean_orders(ORDERS), REVIEWS)
 
